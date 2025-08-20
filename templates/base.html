@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}JSONPlaceholder API Data Viewer{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 JSONPlaceholder API Data Viewer</h1>
+            <p>Displaying user data fetched from a free public API</p>
+        </div>
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

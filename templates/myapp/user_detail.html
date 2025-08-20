@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if user %}{{ user.name }} - User Details{% else %}User Details{% endif %}
+{% endblock %}
+
+{% block content %}
+    <a href="{% url 'user_list' %}" style="display:inline-block;padding:10px 20px;background:#667eea;color:white;text-decoration:none;border-radius:6px;margin-bottom:20px;">
+        ← Back to All Users
+    </a>
+
+    {% if error %}
+        <div class="error-state">
+            <h3>⚠️ Error Loading User Details</h3>
+            <p>{{ error }}</p>
+        </div>
+    {% endif %}
+
+    {% if is_loading %}
+        <div class="loading-state">
+            <div class="loading-spinner"></div>
+            <h3>Loading User Details...</h3>
+            <p>Please wait while we fetch the user information</p>
+        </div>
+    {% elif user %}
+        <div class="user-detail">
+            <h2 style="color:#333;margin-bottom:30px;border-bottom:3px solid #667eea;padding-bottom:10px;">
+                👤 {{ user.name }}
+            </h2>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;margin-top:20px;">
+                <!-- Contact Information -->
+                <div style="background:#f8f9fa;padding:20px;border-radius:10px;">
+                    <h3 style="color:#667eea;margin-bottom:15px;">📞 Contact Information</h3>
+                    <p><strong>Username:</strong> {{ user.username }}</p>
+                    <p><strong>Email:</strong> {{ user.email }}</p>
+                    <p><strong>Phone:</strong> {{ user.phone }}</p>
+                    <p><strong>Website:</strong> {{ user.website }}</p>
+                </div>
+
+                <!-- Address -->
+                <div style="background:#f8f9fa;padding:20px;border-radius:10px;">
+                    <h3 style="color:#667eea;margin-bottom:15px;">🏠 Address</h3>
+                    <p><strong>Street:</strong> {{ user.address.street }}</p>
+                    <p><strong>City:</strong> {{ user.address.city }}</p>
+                    <p><strong>Zipcode:</strong> {{ user.address.zipcode }}</p>
+                    <p><strong>Geo Location:</strong> {{ user.address.geo.lat }}, {{ user.address.geo.lng }}</p>
+                </div>
+
+                <!-- Company -->
+                <div style="background:#f8f9fa;padding:20px;border-radius:10px;">
+                    <h3 style="color:#667eea;margin-bottom:15px;">🏢 Company</h3>
+                    <p><strong>Name:</strong> {{ user.company.name }}</p>
+                    <p><strong>Catchphrase:</strong> "{{ user.company.catchPhrase }}"</p>
+                    <p><strong>Business:</strong> {{ user.company.bs }}</p>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="error-state">
+            <h3>⚠️ User Not Found</h3>
+            <p>The requested user could not be found.</p>
+        </div>
+    {% endif %}
+{% endblock %}

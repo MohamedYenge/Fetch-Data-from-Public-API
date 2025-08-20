@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load custom_filters %}
+
+{% block content %}
+    {% if error %}
+        <div class="error-state">
+            <h3>⚠️ Error Loading Data</h3>
+            <p>{{ error }}</p>
+            <p>Please refresh the page or try again later.</p>
+        </div>
+    {% endif %}
+
+    {% if is_loading %}
+        <div class="loading-state">
+            <div class="loading-spinner"></div>
+            <h3>Loading User Data...</h3>
+            <p>Please wait while we fetch data from the JSONPlaceholder API</p>
+        </div>
+    {% elif users %}
+        <div class="user-grid">
+            {% for user in users %}
+                <div class="user-card">
+                    <h3>{{ user.name }}</h3>
+                    <p><strong>👤 Username:</strong> {{ user.username }}</p>
+                    <p><strong>📧 Email:</strong> {{ user.email }}</p>
+                    <p><strong>📞 Phone:</strong> {{ user.phone }}</p>
+                    <p><strong>🌐 Website:</strong> {{ user.website }}</p>
+                    <p><strong>🏢 Company:</strong> {{ user.company.name }}</p>
+                    <a href="{% url 'user_detail' user.id %}" class="view-details-btn">
+                        View Details →
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if pagination and pagination.total_pages > 1 %}
+            <div class="pagination">
+                {% if pagination.has_previous %}
+                    <a href="?page={{ pagination.previous_page }}">← Previous</a>
+                {% endif %}
+
+                {% for page_num in pagination.total_pages|get_range %}
+                    {% if page_num == pagination.current_page %}
+                        <span class="current">{{ page_num }}</span>
+                    {% else %}
+                        <a href="?page={{ page_num }}">{{ page_num }}</a>
+                    {% endif %}
+                {% endfor %}
+
+                {% if pagination.has_next %}
+                    <a href="?page={{ pagination.next_page }}">Next →</a>
+                {% endif %}
+            </div>
+            
+            <div style="text-align: center; color: #666; margin-top: -20px;">
+                Page {{ pagination.current_page }} of {{ pagination.total_pages }} 
+                ({{ pagination.total_items }} total users)
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="error-state">
+            <h3>⚠️ No Data Available</h3>
+            <p>No user data could be loaded at this time.</p>
+        </div>
+    {% endif %}
+{% endblock %}
